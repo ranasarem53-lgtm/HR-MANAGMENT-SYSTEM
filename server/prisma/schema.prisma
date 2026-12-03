@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  ON_LEAVE
+  TERMINATED
+}
+
+enum UserRole {
+  ADMIN
+  HR
+  EMPLOYEE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  ABSENT
+  HALF_DAY
+}
+
+enum LeaveType {
+  ANNUAL
+  SICK
+  PERSONAL
+  UNPAID
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Department {
+  id          Int        @id @default(autoincrement())
+  name        String     @unique
+  description String
+  manager     String
+  employees   Employee[]
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Employee {
+  id          Int            @id @default(autoincrement())
+  fullName    String
+  email       String         @unique
+  position    String
+  joinDate    DateTime       @db.Date
+  status      EmployeeStatus @default(ACTIVE)
+
+  departmentId Int
+  department   Department    @relation(fields: [departmentId], references: [id])
+
+  attendanceRecords AttendanceRecord[]
+  leaveRequests    LeaveRequest[]
+  user             User?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(EMPLOYEE)
+
+  employeeId Int?      @unique
+  employee   Employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AttendanceRecord {
+  id         Int              @id @default(autoincrement())
+  employeeId Int
+  date       DateTime         @db.Date
+  checkIn    String?
+  checkOut   String?
+  status     AttendanceStatus
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([employeeId, date])
+}
+
+model LeaveRequest {
+  id            Int        @id @default(autoincrement())
+  employeeId    Int
+  leaveType     LeaveType
+  startDate     DateTime   @db.Date
+  endDate       DateTime   @db.Date
+  reason        String
+  submittedDate DateTime   @db.Date
+  status        LeaveStatus @default(PENDING)
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

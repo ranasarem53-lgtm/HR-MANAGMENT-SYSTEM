@@ -1,0 +1,217 @@
+/* Styling for the form editor. Plain CSS, logical properties, light theme. */
+
+/* Visually hidden but still read by screen readers and tests. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.form-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+}
+
+.form-editor-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-editor-header h2 {
+  margin-block: 0;
+  margin-inline-end: auto;
+}
+
+.form-editor-header label {
+  font-weight: 600;
+}
+
+.form-editor-header input,
+.form-editor-header select {
+  padding: 4px 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.form-file-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.form-file-button {
+  cursor: pointer;
+}
+
+.form-file-errors {
+  color: crimson;
+  margin: 8px 0 0;
+  padding-inline-start: 20px;
+  font-size: 0.9em;
+}
+
+.form-editor-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.form-editor-left,
+.form-editor-properties,
+.form-editor-preview {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+
+.form-editor-preview h3 {
+  margin-block-start: 0;
+}
+
+.form-editor-preview-box {
+  border: 1px dashed #999;
+  border-radius: 6px;
+  padding: 12px;
+  background: #fafafa;
+}
+
+.add-field-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.field-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-list-item {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.field-list-item.is-selected .field-list-select {
+  background: #dcebff;
+  outline: 2px solid #3568c4;
+  outline-offset: -2px;
+}
+
+.field-list-select {
+  flex: 1;
+  text-align: start;
+}
+
+.field-list-type {
+  margin-inline-start: 8px;
+  color: #666;
+  font-size: 0.85em;
+}
+
+.field-list-delete {
+  color: #b00020;
+}
+
+.field-error {
+  color: crimson;
+  display: block;
+  font-size: 0.9em;
+}
+
+/* Focus visibility for interactive elements in the editor. */
+.form-editor button:focus-visible,
+.form-editor input:focus-visible,
+.form-editor select:focus-visible {
+  outline: 2px solid #3568c4;
+  outline-offset: 2px;
+}
+
+/* Preview styling: applies only inside the preview container. */
+.form-editor-preview-box > * {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.form-editor-preview-box label {
+  text-align: start;
+  display: block;
+  margin-block-end: 4px;
+}
+
+.form-editor-preview-box input[type='text'],
+.form-editor-preview-box input[type='email'],
+.form-editor-preview-box input[type='number'],
+.form-editor-preview-box textarea,
+.form-editor-preview-box select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.form-editor-preview-box input[type='checkbox'] {
+  display: inline-block;
+  width: auto;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+}
+
+/* Checkbox label: checkbox inline before its label text. */
+.form-editor-preview-box label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+}
+
+.form-editor-preview-box [role='alert'] {
+  color: crimson;
+}
+
+.form-editor-preview-box button {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border: 1px solid #3568c4;
+  border-radius: 4px;
+  background: #3568c4;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-editor-preview-box button[type='button'] {
+  background: #fff;
+  color: #3568c4;
+}
+
+/* Three columns from 1000px up: list, properties, preview. */
+@media (min-width: 1000px) {
+  .form-editor-columns {
+    display: grid;
+    grid-template-columns: 320px 320px minmax(0, 1fr);
+    align-items: start;
+  }
+}

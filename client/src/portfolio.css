@@ -1,0 +1,217 @@
+/* Portfolio layout styles (no Tailwind — plain CSS) */
+
+:root {
+  --pf-bg: #0b1020;
+  --pf-panel: #121a33;
+  --pf-border: #24304f;
+  --pf-text: #e2e8f0;
+  --pf-muted: #94a3b8;
+  --pf-accent: #38bdf8;
+  --pf-accent2: #34d399;
+}
+
+.pf-app {
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 500px at 80% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(800px 400px at 10% 10%, rgba(52, 211, 153, 0.08), transparent 55%),
+    var(--pf-bg);
+  color: var(--pf-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Top navigation ---------- */
+.pf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(11, 16, 32, 0.75);
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pf-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--pf-text);
+  text-decoration: none;
+}
+
+.pf-logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  color: #04121f;
+  background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent2));
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.pf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.pf-nav-links a {
+  color: var(--pf-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.pf-nav-links a:hover {
+  color: var(--pf-text);
+}
+
+.pf-nav-cta {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #04121f;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent2));
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.pf-nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+}
+
+@media (max-width: 640px) {
+  .pf-nav-links a {
+    display: none;
+  }
+}
+
+/* ---------- Content container ---------- */
+.pf-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+}
+
+/* ---------- Tabs ---------- */
+.pf-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: rgba(18, 26, 51, 0.8);
+  border: 1px solid var(--pf-border);
+  width: fit-content;
+  margin: 0 auto 2.5rem;
+}
+
+.pf-tab {
+  padding: 0.55rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pf-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.pf-tab:hover {
+  color: var(--pf-text);
+}
+
+.pf-tab[aria-selected='true'] {
+  color: #04121f;
+  background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent2));
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
+}
+
+/* ---------- Section scaffolding ---------- */
+.pf-section {
+  background: var(--pf-panel);
+  border: 1px solid var(--pf-border);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+.pf-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pf-section-title::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent2));
+}
+
+.pf-section-sub {
+  color: var(--pf-muted);
+  font-size: 0.9rem;
+  margin: -0.6rem 0 1.25rem;
+}
+
+/* ---------- Ticket modal placeholder ---------- */
+.pf-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 0.4rem;
+  padding: 2.75rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px dashed #3a4a75;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(56, 189, 248, 0.04) 0 12px,
+    transparent 12px 24px
+  );
+  color: var(--pf-muted);
+  text-align: center;
+}
+
+.pf-placeholder-icon {
+  font-size: 1.9rem;
+  filter: saturate(0.8);
+}
+
+.pf-placeholder strong {
+  color: var(--pf-text);
+  font-size: 1rem;
+}
+
+.pf-placeholder span {
+  font-size: 0.85rem;
+}
+
+/* ---------- Footer ---------- */
+.pf-footer {
+  border-top: 1px solid var(--pf-border);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--pf-muted);
+  font-size: 0.85rem;
+}

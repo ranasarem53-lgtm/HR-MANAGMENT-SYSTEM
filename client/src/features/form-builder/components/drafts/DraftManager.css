@@ -1,0 +1,122 @@
+.draft-manager {
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  
+  .draft-manager-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .draft-manager-header h2 {
+    margin: 0 0 5px;
+    font-size: 18px;
+  }
+  
+  .draft-manager-header span {
+    color: #64748b;
+    font-size: 13px;
+  }
+  
+  .draft-manager button {
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 7px 11px;
+    background: #ffffff;
+    color: #334155;
+  }
+  
+  .draft-manager-header > button {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+  
+  .draft-list {
+    display: grid;
+    gap: 10px;
+  }
+  
+  .draft-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+  }
+  
+  .draft-item.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  
+  .draft-select {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: left;
+  }
+  
+  .draft-select strong {
+    color: #1e293b;
+  }
+  
+  .draft-select small {
+    color: #64748b;
+  }
+  
+  .draft-actions,
+  .draft-edit {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  
+  .draft-edit input {
+    min-width: 120px;
+    padding: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+  
+  @media (max-width: 650px) {
+    .draft-item {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .draft-actions,
+    .draft-edit {
+      width: 100%;
+    }
+    .draft-manager-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      
+      .draft-manager-toolbar button:last-of-type {
+        background: #0f766e;
+        border-color: #0f766e;
+        color: white;
+      }
+      
+      .draft-actions button:first-child {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+        color: #1d4ed8;
+      }
+  }

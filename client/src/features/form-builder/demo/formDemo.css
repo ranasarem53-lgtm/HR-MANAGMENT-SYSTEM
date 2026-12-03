@@ -1,0 +1,95 @@
+.fd-page {
+    max-width: 520px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+    text-align: start;
+    font-family: system-ui, sans-serif;
+    color: #1f2937;
+  }
+  
+  .fd-page h1 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin: 0 0 1.5rem;
+    letter-spacing: normal;
+  }
+  
+  .fd-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  }
+  
+  .fd-page label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  
+  .fd-page input[type='text'],
+  .fd-page input[type='email'],
+  .fd-page textarea,
+  .fd-page select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+  }
+  
+  .fd-page input[type='checkbox'] {
+    margin-inline-start: 0.5rem;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  
+  .fd-page [aria-invalid='true'] {
+    border-color: #dc2626;
+  }
+  
+  .fd-page [role='alert'] {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: #dc2626;
+  }
+  
+  .fd-page [id$='-desc'] {
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+  }
+  
+  .fd-page button {
+    padding: 0.55rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    cursor: pointer;
+    margin-inline-end: 0.5rem;
+  }
+  
+  .fd-page button[type='submit'] {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+  }
+  
+  .fd-page pre {
+    padding: 1rem;
+    background: #f3f4f6;
+    border-radius: 8px;
+    overflow-x: auto;
+  }

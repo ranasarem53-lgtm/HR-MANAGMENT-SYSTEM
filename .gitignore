@@ -1,0 +1,20 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+
+# Local database inspection scripts
+server/check-db.ts
+server/test-db.ts
+
+# Generated AI tooling files
+server/.agents/
+server/.claude/
+server/.cursor/
+server/.devin/

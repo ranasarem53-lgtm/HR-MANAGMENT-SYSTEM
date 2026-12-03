@@ -1,0 +1,66 @@
+.template-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 55%);
+}
+
+.template-dialog {
+  width: min(100%, 420px);
+  padding: 24px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  background: var(--surface-color, #fff);
+  color: var(--text-color, #172033);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.template-dialog h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+.template-dialog label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.template-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.template-dialog input:focus {
+  outline: 2px solid var(--primary-color, #6366f1);
+  outline-offset: 2px;
+}
+
+.template-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.template-dialog-actions button {
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.template-dialog-actions button:last-child {
+  background: var(--primary-color, #6366f1);
+  color: white;
+}

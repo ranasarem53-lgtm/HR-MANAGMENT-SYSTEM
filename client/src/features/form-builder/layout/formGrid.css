@@ -1,0 +1,207 @@
+/* ========================================
+Form Grid Layout
+CSS Grid driven by inline CSS variables
+======================================== */
+
+.fb-grid {
+  display: grid;
+  grid-template-columns:
+  repeat(var(--fb-cols-base, 12), minmax(0, 1fr));
+  column-gap: var(--fb-gap-x-base, 16px);
+  row-gap: var(--fb-gap-y-base, 16px);
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  }
+  
+  .fb-grid-item {
+  grid-column: span var(--fb-span-base, 12);
+  min-width: 0;
+  }
+  
+  /* ========================================
+  Tablet Layout
+  ======================================== */
+  
+  @media (min-width: 640px) {
+  .fb-grid {
+  grid-template-columns:
+  repeat(var(--fb-cols-tablet, 12), minmax(0, 1fr));
+  column-gap: var(--fb-gap-x-tablet, 16px);
+  row-gap: var(--fb-gap-y-tablet, 16px);
+  }
+  
+  .fb-grid-item {
+  grid-column: span var(--fb-span-tablet, 12);
+  }
+  }
+  
+  /* ========================================
+  Desktop Layout
+  ======================================== */
+  
+  @media (min-width: 1024px) {
+  .fb-grid {
+  grid-template-columns:
+  repeat(var(--fb-cols-desktop, 12), minmax(0, 1fr));
+  column-gap: var(--fb-gap-x-desktop, 16px);
+  row-gap: var(--fb-gap-y-desktop, 16px);
+  }
+  
+  .fb-grid-item {
+  grid-column: span var(--fb-span-desktop, 12);
+  }
+  }
+  
+  /* ========================================
+  Stacked Layout Fallback
+  ======================================== */
+  
+  .fb-grid.fb-grid-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+  row-gap: 16px;
+  }
+  
+  .fb-grid.fb-grid-stacked .fb-grid-item {
+  grid-column: 1 / -1;
+  }
+  
+  /* ========================================
+  Grid Layout Settings Panel
+  ======================================== */
+  
+  .grid-layout-panel {
+  padding: 22px;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid #e8eaf2;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgb(32 36 56 / 4%);
+  }
+  
+  .grid-layout-panel h3 {
+  margin: 0 0 16px;
+  color: #202438;
+  font-size: 17px;
+  font-weight: 700;
+  }
+  
+  .grid-layout-controls {
+  display: grid;
+  grid-template-columns:
+  repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 14px;
+  }
+  
+  .grid-layout-controls label {
+  display: grid;
+  gap: 7px;
+  color: #39415c;
+  font-size: 13px;
+  font-weight: 600;
+  }
+  
+  .grid-layout-controls input,
+  .grid-layout-controls select,
+  .grid-field-span select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  color: #202438;
+  border: 1px solid #dce1ec;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+  transition:
+  border-color 0.2s ease,
+  box-shadow 0.2s ease;
+  }
+  
+  .grid-layout-controls input:focus,
+  .grid-layout-controls select:focus,
+  .grid-field-span select:focus {
+  border-color: #6558d3;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(101 88 211 / 12%);
+  }
+  
+  /* ========================================
+  Responsive Breakpoint Tabs
+  ======================================== */
+  
+  .grid-layout-breakpoint-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  }
+  
+  .grid-layout-breakpoint-tabs button {
+  padding: 8px 14px;
+  color: #39415c;
+  border: 1px solid #dce1ec;
+  border-radius: 8px;
+  background: #f8f9fd;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  }
+  
+  .grid-layout-breakpoint-tabs button:hover {
+  border-color: #aaa2e9;
+  background: #f6f4ff;
+  }
+  
+  .grid-layout-breakpoint-tabs button.is-active {
+  color: #5144bd;
+  border-color: #6558d3;
+  background: #f1efff;
+  box-shadow: 0 2px 8px rgb(101 88 211 / 10%);
+  }
+  
+  /* ========================================
+  Individual Field Grid Span
+  ======================================== */
+  
+  .grid-field-span {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  color: #39415c;
+  font-size: 13px;
+  font-weight: 600;
+  }
+  
+  .grid-field-span select {
+  cursor: pointer;
+  }
+  
+  /* ========================================
+  Small Screens
+  ======================================== */
+  
+  @media (max-width: 639px) {
+  .grid-layout-panel {
+  padding: 16px;
+  border-radius: 12px;
+  }
+  
+  .grid-layout-controls {
+  grid-template-columns: minmax(0, 1fr);
+  }
+  
+  .grid-layout-breakpoint-tabs button {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  }
+  
+  .fb-grid {
+  column-gap: var(--fb-gap-x-base, 12px);
+  row-gap: var(--fb-gap-y-base, 12px);
+  }
+  }
